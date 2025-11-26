@@ -1,0 +1,386 @@
+/* Estilos generales */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-image: url('./img/backgruond1.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    /* Fallback en caso de que no cargue la imagen */
+    background-color: #1a1a2e;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    padding: 20px;
+}
+
+/* Formularios */
+.form-container {
+    background-color: rgba(250, 252, 255, 0.041);
+    backdrop-filter: blur(1px) saturate(192%);
+    -webkit-backdrop-filter: blur(1px) saturate(192%);
+    padding: 40px;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.125);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.21);
+    backdrop-filter: blur(10px);
+}
+
+.form-container h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #f0f0f0;
+    font-size: 28px;
+    font-weight: 300;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: #fdfdfd;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-input {
+    background-color: rgba(187, 207, 236, 0.1);
+    color: #f0f0f0;
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    font-size: 16px;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-input:focus {
+    outline: none;
+    border-color: #667eea;
+    background-color: rgba(187, 207, 236, 0.2);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.form-group input::placeholder,
+.form-input::placeholder {
+    color: rgba(240, 240, 240, 0.6);
+}
+
+/* Compatibilidad con clases existentes */
+.form-label {
+    display: block;
+    margin-bottom: 5px;
+    color: #fdfdfd;
+    font-weight: 500;
+}
+
+/* Botones */
+.btn-primary,
+.form-button {
+    width: 100%;
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #dadce6 0%, #8e8d8fb0 100%);
+    color: rgba(58, 56, 56, 0.705);
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.btn-primary:hover,
+.form-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+    color: white;
+    text-decoration: none;
+}
+
+.btn-secondary {
+    padding: 8px 16px;
+    background: #f8f9fa;
+    color: #495057;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+    background: #e9ecef;
+    border-color: #adb5bd;
+}
+
+/* Enlaces */
+.links {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.links a {
+    color: #354aa8;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 10px;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+.links a:hover {
+    color: #8e45d8;
+    text-decoration: underline;
+}
+
+/* Estilos específicos para las nuevas secciones */
+.welcome-text {
+    color: rgba(240, 240, 240, 0.8);
+    margin-bottom: 25px;
+    font-size: 16px;
+    text-align: center;
+    font-weight: 300;
+}
+
+.register-link {
+    margin-top: 25px;
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.register-link p {
+    margin: 0 0 15px 0;
+    color: rgba(240, 240, 240, 0.8);
+    font-size: 14px;
+}
+
+.link-button {
+    display: inline-block;
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 14px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.link-button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+    text-decoration: none;
+    color: white;
+}
+
+.info-section {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    border-left: 4px solid #667eea;
+    backdrop-filter: blur(5px);
+}
+
+.info-text {
+    margin: 0;
+    color: rgba(240, 240, 240, 0.9);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Mensajes */
+.message {
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    text-align: center;
+    display: none;
+}
+
+.message.success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+    display: block;
+}
+
+.message.error {
+    background-color: #ff0217;
+    color: #fceeef;
+    border-radius: 12px;
+    border: 1px solid #f5c6cb;
+    display: block;
+}
+
+.message.error.blocked {
+    background-color: #dc3545;
+    color: white;
+    border: 2px solid #721c24;
+    font-weight: bold;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.7; }
+    100% { opacity: 1; }
+}
+
+/* Estilos específicos para alertas de bloqueo */
+.alert-blocked {
+    background: linear-gradient(135deg, #ff4757 0%, #c44569 100%);
+    color: white;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: bold;
+    box-shadow: 0 10px 30px rgba(255, 71, 87, 0.3);
+    animation: shake 0.5s ease-in-out, pulse 2s infinite 0.5s;
+}
+
+.alert-warning {
+    background: linear-gradient(135deg, #ffa502 0%, #ff6348 100%);
+    color: white;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: 500;
+    box-shadow: 0 8px 25px rgba(255, 165, 2, 0.3);
+    animation: wobble 0.6s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}
+
+@keyframes wobble {
+    0%, 100% { transform: rotate(0deg); }
+    15% { transform: rotate(-2deg); }
+    30% { transform: rotate(2deg); }
+    45% { transform: rotate(-1deg); }
+    60% { transform: rotate(1deg); }
+    75% { transform: rotate(0deg); }
+}
+
+.message ul {
+    list-style-position: inside;
+    text-align: left;
+}
+
+
+/* Efectos adicionales */
+.form-container:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Animaciones suaves */
+.form-group {
+    opacity: 0;
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+.form-group:nth-child(1) { animation-delay: 0.1s; }
+.form-group:nth-child(2) { animation-delay: 0.2s; }
+.form-group:nth-child(3) { animation-delay: 0.3s; }
+.form-group:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.form-container {
+    animation: slideIn 0.8s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+        background-attachment: scroll;
+    }
+    
+    .container {
+        padding: 10px;
+    }
+    
+    .form-container {
+        padding: 30px 20px;
+        margin: 10px;
+    }
+    
+    .form-container h2 {
+        font-size: 24px;
+    }
+    
+    .welcome-text {
+        font-size: 14px;
+    }
+    
+    .info-text {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 400px) {
+    .form-container {
+        padding: 20px 15px;
+    }
+    
+    .form-group input,
+    .form-input {
+        padding: 10px 12px;
+        font-size: 14px;
+    }
+    
+    .btn-primary,
+    .form-button {
+        padding: 10px 16px;
+        font-size: 14px;
+    }
+}

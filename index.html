@@ -1,0 +1,179 @@
+<!DOCTYPE html> <!-- Documento HTML5 -->
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8"> <!-- Permite tildes, ñ, etc. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Adaptable a móviles -->
+    <link rel="stylesheet" type="text/css" href="style.css"> <!-- Conecta con CSS -->
+    <title>Bienvenido - Sistema Instituto</title>
+</head>
+
+<body>
+    <div class="form-container">
+        <h2>Welcome to Register</h2>
+        <p class="welcome-text">Programación Web1 - Acceso de Clientes (Pa4-Conexion)</p>
+
+        <!-- FORMULARIO DE LOGIN -->
+        <form id="formLogin">
+            <div class="form-group">
+                <label for="dni" class="form-label">DNI:</label>
+                <input type="text" id="dni" name="dni" class="form-input" required pattern="[0-9]{8}"
+                    title="Ingrese un DNI válido de 8 dígitos" placeholder="Ej: 12345678">
+            </div>
+
+            <div class="form-group">
+                <label for="password" class="form-label">Contraseña:</label>
+                <input type="password" id="password" name="password" class="form-input" required
+                    placeholder="Ingrese su contraseña">
+            </div>
+
+            <button type="submit" class="form-button">Iniciar Sesión</button>
+        </form>
+
+        <!-- ENLACE PARA REGISTRO -->
+        <div class="register-link">
+            <p>¿Eres nuevo?</p>
+            <a href="view/registro.html" class="btn-primary"> Crear Nueva Cuenta</a>
+        </div>
+
+        <!-- INFORMACIÓN ADICIONAL -->
+        <div class="info-section">
+            <p class="info-text">
+                <strong>💡 Información:</strong><br>
+                Si ya tienes una cuenta, ingresa tu DNI y contraseña.<br>
+                Si eres nuevo, haz clic en "Crear Nueva Cuenta".
+            </p>
+        </div>
+
+        <!-- ESTADO DE BLOQUEO -->
+        <div id="status-container" style="display: none;">
+            <div id="warning-status" class="alert-warning" style="display: none;">
+                <strong>⚠️ ADVERTENCIA</strong><br>
+                <span id="attempts-text"></span>
+            </div>
+            <div id="blocked-status" class="alert-blocked" style="display: none;">
+                <strong>🚫 ACCESO BLOQUEADO</strong><br>
+                Has superado el máximo de intentos permitidos.<br>
+                Contacta al administrador para desbloquear tu cuenta.
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const API_BASE_URL = 'https://jorge-90.alwaysdata.net/inpull';
+
+        // Manejar envío del formulario de login
+        document.getElementById('formLogin').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const dni = document.getElementById('dni').value;
+            const password = document.getElementById('password').value;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/api_login.php`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        dni: dni,
+                        password: password
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    // Guardar datos del usuario en localStorage
+                    localStorage.setItem('cliente_logueado', JSON.stringify(result.data));
+                    localStorage.setItem('logged_in', 'true');
+                    // Guardar la URL de destino
+                    localStorage.setItem('redirect_url', 'https://70571316.wixsite.com/my-site-1');
+                    
+                    alert('✅ ' + result.message);
+                    // Redirigir a la página de bienvenida local
+                    window.location.href = './bienvenida.html';
+                } else {
+                    alert('❌ ' + result.message);
+                    
+                    // Limpiar campo de contraseña en caso de error
+                    document.getElementById('password').value = '';
+                    document.getElementById('password').focus();
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('❌ Error al conectar con el servidor. Intente nuevamente.');
+            }
+        });
+
+        // Verificar estado de bloqueo al cargar la página
+        function checkLoginStatus() {
+            fetch('php/check_status.php')
+                .then(response => response.json())
+                .then(data => {
+                    const statusContainer = document.getElementById('status-container');
+                    const warningStatus = document.getElementById('warning-status');
+                    const blockedStatus = document.getElementById('blocked-status');
+                    const attemptsText = document.getElementById('attempts-text');
+                    const form = document.querySelector('form');
+                    const submitButton = document.querySelector('.form-button');
+
+                    if (data.blocked && data.time_remaining > 0) {
+                        // Usuario bloqueado temporalmente
+                        statusContainer.style.display = 'block';
+                        blockedStatus.style.display = 'block';
+                        warningStatus.style.display = 'none';
+                        
+                        // Mostrar tiempo restante
+                        const minutos = Math.floor(data.time_remaining / 60);
+                        const segundos = data.time_remaining % 60;
+                        blockedStatus.innerHTML = `
+                            <strong>🚫 ACCESO BLOQUEADO</strong><br>
+                            Tiempo restante: ${minutos} minutos y ${segundos} segundos<br>
+                            Has superado el máximo de intentos permitidos.
+                        `;
+
+                        // Deshabilitar formulario
+                        form.style.opacity = '0.5';
+                        form.style.pointerEvents = 'none';
+                        submitButton.disabled = true;
+                        submitButton.textContent = '🚫 Acceso Bloqueado';
+
+                    } else if (data.attempts > 0) {
+                        // Usuario con intentos fallidos pero no bloqueado
+                        statusContainer.style.display = 'block';
+                        warningStatus.style.display = 'block';
+                        blockedStatus.style.display = 'none';
+                        attemptsText.textContent = `Intentos fallidos: ${data.attempts}. Intentos restantes: ${data.remaining}`;
+                        
+                        // Asegurar que el formulario esté habilitado
+                        form.style.opacity = '1';
+                        form.style.pointerEvents = 'auto';
+                        submitButton.disabled = false;
+                        submitButton.textContent = '🔑 Iniciar Sesión';
+                    } else {
+                        // Sin intentos fallidos - ocultar mensajes de estado
+                        statusContainer.style.display = 'none';
+                        
+                        // Asegurar que el formulario esté habilitado
+                        form.style.opacity = '1';
+                        form.style.pointerEvents = 'auto';
+                        submitButton.disabled = false;
+                        submitButton.textContent = '🔑 Iniciar Sesión';
+                    }
+                })
+                .catch(error => {
+                    console.log('Error al verificar estado:', error);
+                });
+        }
+
+        // Verificar estado al cargar
+        document.addEventListener('DOMContentLoaded', checkLoginStatus);
+
+        // Verificar estado cada 30 segundos
+        setInterval(checkLoginStatus, 30000);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" type="text/css" href="../style.css">
+  <title>Registro de Nuevo Cliente - Inpull</title>
+  <style>
+    /* Responsive para formulario en desktop */
+    @media (min-width: 768px) {
+      .form-container {
+        max-width: 70% !important;
+        margin: 2rem auto !important;
+      }
+
+      /* Grid para campos en dos columnas */
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+
+      .form-grid .form-group {
+        margin-bottom: 0;
+      }
+
+      /* Campos que ocupan toda la fila */
+      .full-width {
+        grid-column: 1 / -1;
+      }
+    }
+
+    /* Mobile: todo ocupa el 100% */
+    @media (max-width: 767px) {
+      .form-container {
+        max-width: 95%;
+        margin: 1rem auto;
+      }
+    }
+
+    .dynamic-input {
+      transition: color 0.3s ease;
+    }
+
+    .checkbox-group,
+    .radio-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .checkbox-item,
+    .radio-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h3 {
+      margin-top: 1.5rem;
+      margin-bottom: 1rem;
+      color: #333;
+      border-bottom: 2px solid #4CAF50;
+      padding-bottom: 0.5rem;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="form-container">
+    <h2> Registro de Nueva Cuenta</h2>
+    <p class="welcome-text">Complete los datos para crear su cuenta</p>
+
+    <!-- FORMULARIO DE REGISTRO -->
+    <form id="formRegistro" enctype="multipart/form-data">
+
+      <!-- PERSONALIZACIÓN -->
+      <h3> Personalización</h3>
+      <div class="form-group full-width">
+        <label for="color_texto" class="form-label">Selecciona tu color de texto favorito:</label>
+        <input type="color" id="color_texto" name="color_texto" class="form-input" value="#000000">
+      </div>
+
+      <!-- DATOS DEL CLIENTE -->
+      <h3 class="full-width"> Datos del Cliente</h3>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="nombres" class="form-label">Nombres completos:</label>
+          <input type="text" id="nombres" name="nombres" class="form-input dynamic-input" required minlength="2"
+            title="Ingrese sus nombres completos" placeholder="Ej: Juan Carlos Pérez">
+        </div>
+
+        <div class="form-group">
+          <label for="dni" class="form-label">DNI:</label>
+          <input type="number" id="dni" name="dni" class="form-input dynamic-input" required min="10000000"
+            max="99999999" title="Ingrese un DNI válido de 8 dígitos" placeholder="Ej: 87654321">
+        </div>
+
+        <div class="form-group">
+          <label for="password" class="form-label">Contraseña:</label>
+          <input type="password" id="password" name="password" class="form-input dynamic-input" required minlength="6"
+            title="La contraseña debe tener al menos 6 caracteres" placeholder="Mínimo 6 caracteres">
+        </div>
+
+        <div class="form-group">
+          <label for="confirm_password" class="form-label">Confirmar contraseña:</label>
+          <input type="password" id="confirm_password" name="confirm_password" class="form-input dynamic-input" required
+            minlength="6" title="Confirme su contraseña" placeholder="Repita la contraseña">
+        </div>
+
+        <div class="form-group">
+          <label for="fecha_nacimiento" class="form-label">Fecha de nacimiento:</label>
+          <input type="date" id="fecha_nacimiento" name="fecha_nacimiento" class="form-input dynamic-input" required>
+        </div>
+
+        <div class="form-group">
+          <label for="sexo" class="form-label">Sexo:</label>
+          <select id="sexo" name="sexo" class="form-input dynamic-input" required>
+            <option value="">Seleccione...</option>
+            <option value="Masculino">Masculino</option>
+            <option value="Femenino">Femenino</option>
+            <option value="Otro">Otro</option>
+          </select>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="direccion" class="form-label">Dirección:</label>
+          <input type="text" id="direccion" name="direccion" class="form-input dynamic-input" required
+            placeholder="Ej: Av. Principal 123">
+        </div>
+
+        <div class="form-group">
+          <label for="distrito" class="form-label">Distrito:</label>
+          <select id="distrito" name="distrito" class="form-input dynamic-input" required>
+            <option value="">Seleccione...</option>
+            <option value="Lima">Lima</option>
+            <option value="Ancón">Ancón</option>
+            <option value="Ate">Ate</option>
+            <option value="Barranco">Barranco</option>
+            <option value="Breña">Breña</option>
+            <option value="Carabayllo">Carabayllo</option>
+            <option value="Cercado de Lima">Cercado de Lima</option>
+            <option value="Chaclacayo">Chaclacayo</option>
+            <option value="Chorrillos">Chorrillos</option>
+            <option value="Cieneguilla">Cieneguilla</option>
+            <option value="Comas">Comas</option>
+            <option value="El Agustino">El Agustino</option>
+            <option value="Independencia">Independencia</option>
+            <option value="Jesús María">Jesús María</option>
+            <option value="La Molina">La Molina</option>
+            <option value="La Victoria">La Victoria</option>
+            <option value="Lince">Lince</option>
+            <option value="Los Olivos">Los Olivos</option>
+            <option value="Lurigancho">Lurigancho</option>
+            <option value="Lurín">Lurín</option>
+            <option value="Magdalena del Mar">Magdalena del Mar</option>
+            <option value="Miraflores">Miraflores</option>
+            <option value="Pachacámac">Pachacámac</option>
+            <option value="Pucusana">Pucusana</option>
+            <option value="Pueblo Libre">Pueblo Libre</option>
+            <option value="Puente Piedra">Puente Piedra</option>
+            <option value="Punta Hermosa">Punta Hermosa</option>
+            <option value="Punta Negra">Punta Negra</option>
+            <option value="Rímac">Rímac</option>
+            <option value="San Bartolo">San Bartolo</option>
+            <option value="San Borja">San Borja</option>
+            <option value="San Isidro">San Isidro</option>
+            <option value="San Juan de Lurigancho">San Juan de Lurigancho</option>
+            <option value="San Juan de Miraflores">San Juan de Miraflores</option>
+            <option value="San Luis">San Luis</option>
+            <option value="San Martín de Porres">San Martín de Porres</option>
+            <option value="San Miguel">San Miguel</option>
+            <option value="Santa Anita">Santa Anita</option>
+            <option value="Santa María del Mar">Santa María del Mar</option>
+            <option value="Santa Rosa">Santa Rosa</option>
+            <option value="Santiago de Surco">Santiago de Surco</option>
+            <option value="Surquillo">Surquillo</option>
+            <option value="Villa El Salvador">Villa El Salvador</option>
+            <option value="Villa María del Triunfo">Villa María del Triunfo</option>
+            <option value="Callao">Callao</option>
+            <option value="Bellavista">Bellavista</option>
+            <option value="Carmen de la Legua-Reynoso">Carmen de la Legua-Reynoso</option>
+            <option value="La Perla">La Perla</option>
+            <option value="La Punta">La Punta</option>
+            <option value="Ventanilla">Ventanilla</option>
+            <option value="Mi Perú">Mi Perú</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="telefono" class="form-label">Teléfono:</label>
+          <input type="number" id="telefono" name="telefono" class="form-input dynamic-input" required
+            placeholder="Ej: 987654321">
+        </div>
+
+        <div class="form-group full-width">
+          <label for="foto_perfil" class="form-label">Foto de perfil:</label>
+          <input type="file" id="foto_perfil" name="foto_perfil" class="form-input" accept="image/*"
+            title="Seleccione una imagen">
+        </div>
+      </div>
+
+      <!-- DATOS servicios -->
+      <h3 class="full-width"> Datos Servicios</h3>
+
+      <div class="form-grid">
+        <div class="form-group full-width">
+          <label class="form-label">Servicios:</label>
+          <div class="checkbox-group"
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px;">
+            <div class="checkbox-item">
+              <input type="checkbox" id="service1" name="servicios[]" value="SEO">
+              <label for="service1">Mejorarmiento de SEO</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="service2" name="servicios[]" value="web">
+              <label for="service2">Creacion de sitio web</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="service3" name="servicios[]" value="landing_page">
+              <label for="service3">Creacion de Landing Page</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="service4" name="servicios[]" value="user_experience">
+              <label for="service4">Mejorar la experiencia de usuario</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="service5" name="servicios[]" value="IA_chats_bot">
+              <label for="service5">IA chats bot</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="service6" name="servicios[]" value="Programación">
+              <label for="service6">Programación de software</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="nivel_servicio" class="form-label">Necesidad del servicio:
+            <span id="nivel_valor">3</span>/10
+          </label>
+          <input type="range" id="nivel_servicio" name="nivel_servicio" class="form-input" min="0" max="10"
+            value="3" step="1">
+        </div>
+
+        <div class="form-group full-width">
+          <label class="form-label">Nivel de Exigencia:</label>
+          <div class="radio-group" style="flex-direction: row; gap: 1.5rem;">
+            <div class="radio-item">
+              <input type="radio" id="baja" name="modalidad" value="baja" required>
+              <label for="baja">Baja</label>
+            </div>
+            <div class="radio-item">
+              <input type="radio" id="media" name="modalidad" value="media">
+              <label for="media">Media</label>
+            </div>
+            <div class="radio-item">
+              <input type="radio" id="alta" name="modalidad" value="alta">
+              <label for="alta">Alta</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="mail" class="form-label">Email:</label>
+          <input type="email" id="mail" name="mail" class="form-input dynamic-input" required
+            placeholder="Ej: cliente@mail.com">
+        </div>
+
+        <div class="form-group">
+          <label for="url_site" class="form-label">Website (URL):</label>
+          <input type="url" id="url_site" name="url_site" class="form-input dynamic-input"
+            placeholder="https://miwebsite.com">
+        </div>
+
+        <div class="form-group full-width">
+          <label for="comentarios" class="form-label">Déjanos un comentario:</label>
+          <textarea id="comentarios" name="comentarios" class="form-input dynamic-input" rows="4"
+            placeholder="Escribe tus sugerencias aquí..."></textarea>
+        </div>
+      </div>
+
+      <button type="submit" class="form-button"> Registrar Cuenta</button>
+    </form>
+
+    <!-- ENLACES DE NAVEGACIÓN -->
+    <div class="register-link">
+      <p>¿Ya tienes cuenta?</p>
+      <a href="../index.html" class="link-button">Volver al Login</a>
+    </div>
+
+    <!-- INFORMACIÓN ADICIONAL -->
+    <div class="info-section">
+      <p class="info-text">
+        <strong>📋 Requisitos:</strong><br>
+        • Todos los campos marcados son obligatorios<br>
+        • DNI de 8 dígitos únicos<br>
+        • Contraseña de al menos 6 caracteres<br>
+        • Mail cliente válido<br>
+        • Seleccione al menos un servicio
+      </p>
+    </div>
+
+  </div>
+
+  <script>
+    const API_BASE_URL = 'https://jorge-90.alwaysdata.net/inpull';
+
+    // Actualizar el valor del range en tiempo real
+    const rangeInput = document.getElementById('nivel_servicio');
+    const rangeValue = document.getElementById('nivel_valor');
+
+    rangeInput.addEventListener('input', function () {
+      rangeValue.textContent = this.value;
+    });
+
+    // Cambiar el color del texto de los inputs dinámicamente
+    const colorPicker = document.getElementById('color_texto');
+    const dynamicInputs = document.querySelectorAll('.dynamic-input');
+
+    colorPicker.addEventListener('input', function () {
+      dynamicInputs.forEach(input => {
+        input.style.color = this.value;
+      });
+    });
+
+    // Validar y enviar formulario vía API REST
+    document.getElementById('formRegistro').addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirm_password').value;
+
+      // Validar contraseñas
+      if (password !== confirmPassword) {
+        alert('Las contraseñas no coinciden. Por favor, verifique.');
+        document.getElementById('confirm_password').focus();
+        return;
+      }
+
+      // Validar servicios
+      const serviciosSeleccionados = document.querySelectorAll('input[name="servicios[]"]:checked');
+      if (serviciosSeleccionados.length === 0) {
+        alert('Debe seleccionar al menos un servicio.');
+        return;
+      }
+
+      // Recopilar servicios seleccionados
+      const servicios = Array.from(serviciosSeleccionados).map(cb => cb.value);
+
+      // Crear objeto con datos del formulario
+      const datosCliente = {
+        dni: document.getElementById('dni').value,
+        nombre: document.getElementById('nombres').value,
+        password: password,
+        fecha_nacimiento: document.getElementById('fecha_nacimiento').value,
+        sexo: document.getElementById('sexo').value,
+        direccion: document.getElementById('direccion').value,
+        distrito: document.getElementById('distrito').value,
+        telefono: document.getElementById('telefono').value,
+        color_texto: document.getElementById('color_texto').value,
+        servicios: servicios,
+        nivel_servicio: document.getElementById('nivel_servicio').value,
+        exigencia: document.querySelector('input[name="modalidad"]:checked')?.value || '',
+        mail: document.getElementById('mail').value,
+        url_site: document.getElementById('url_site').value || '',
+        comentarios: document.getElementById('comentarios').value || ''
+      };
+
+      try {
+        // Mostrar indicador de carga
+        const submitButton = document.querySelector('.form-button');
+        const originalText = submitButton.textContent;
+        submitButton.disabled = true;
+        submitButton.textContent = '⏳ Registrando...';
+
+        // Crear cliente
+        const response = await fetch(`${API_BASE_URL}/api_crear.php`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(datosCliente)
+        });
+
+        const result = await response.json();
+        console.log('Respuesta de api_crear:', result); // Debug
+
+        if (result.success) {
+          // Si hay foto de perfil, subirla
+          const fotoInput = document.getElementById('foto_perfil');
+          if (fotoInput.files.length > 0) {
+            submitButton.textContent = '📸 Subiendo foto...';
+            
+            const formData = new FormData();
+            formData.append('dni', datosCliente.dni);
+            formData.append('foto_perfil', fotoInput.files[0]);
+
+            const fotoResponse = await fetch(`${API_BASE_URL}/api_subir_foto.php`, {
+              method: 'POST',
+              body: formData
+            });
+
+            const fotoResult = await fotoResponse.json();
+            console.log('Foto subida:', fotoResult); // Debug
+          }
+
+          alert('✅ Usuario registrado satisfactoriamente. Ahora puede iniciar sesión.');
+          window.location.href = '../index.html';
+        } else {
+          submitButton.disabled = false;
+          submitButton.textContent = originalText;
+          alert('❌ ' + result.message);
+        }
+      } catch (error) {
+        const submitButton = document.querySelector('.form-button');
+        submitButton.disabled = false;
+        submitButton.textContent = originalText;
+        console.error('Error completo:', error);
+        alert('❌ Error al registrar el usuario. Revise la consola (F12) para más detalles.\n\nError: ' + error.message);
+      }
+    });
+  </script>
+</body>
+
+</html>
